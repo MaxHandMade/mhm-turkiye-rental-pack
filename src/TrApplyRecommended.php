@@ -56,8 +56,8 @@ final class TrApplyRecommended {
 		// MHM Rentiva's sanitizer reads a whole settings array as a form and
 		// would, for example, put a multi-line e-mail footer on one line. The
 		// values written here are constants; the rest stays as it is stored.
-		$as_stored = static fn (): array => $settings;
-		add_filter( 'sanitize_option_' . SettingsCore::OPTION_NAME, $as_stored, PHP_INT_MAX );
+		$as_stored = static fn ( $value, string $option, $original ) => $original === $settings ? $settings : $value;
+		add_filter( 'sanitize_option_' . SettingsCore::OPTION_NAME, $as_stored, PHP_INT_MAX, 3 );
 		update_option( SettingsCore::OPTION_NAME, $settings );
 		remove_filter( 'sanitize_option_' . SettingsCore::OPTION_NAME, $as_stored, PHP_INT_MAX );
 
