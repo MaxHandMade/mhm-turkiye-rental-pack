@@ -1,0 +1,299 @@
+# Copyright (C) 2026 MHM Development Team
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-24T04:24:20+00:00\n"
+"Project-Id-Version: MHM Türkiye Rental Pack 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mhm-turkiye-rental-pack\n"
+"X-Domain: mhm-turkiye-rental-pack\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: mhm-turkiye-rental-pack.php:3
+msgid "MHM Türkiye Rental Pack"
+msgstr ""
+
+#. Description of the plugin
+#: mhm-turkiye-rental-pack.php:4
+msgid "Adds a Türkiye profile to MHM Rentiva: business details for rental documents, suggested settings with the article each one comes from, and reminders for missing details on handover and return records."
+msgstr ""
+
+#. Author of the plugin
+#: mhm-turkiye-rental-pack.php:9
+msgid "MHM Development Team"
+msgstr ""
+
+#. Author URI of the plugin
+#: mhm-turkiye-rental-pack.php:10
+msgid "https://wpalemi.com/"
+msgstr ""
+
+#. translators: %s: version number
+#: mhm-turkiye-rental-pack.php:83
+#, php-format
+msgid "MHM Türkiye Rental Pack needs MHM Rentiva %s or newer. Until MHM Rentiva is updated, the Türkiye profile is not available."
+msgstr ""
+
+#. translators: 1: article number, for example 11/3, 2: the passage, quoted in Turkish
+#: src/Articles.php:49
+#, php-format
+msgid "Article %1$s provides: «%2$s»"
+msgstr ""
+
+#. translators: %s: tax number
+#: src/BusinessDetails.php:39
+#, php-format
+msgid "Tax ID no. %s"
+msgstr ""
+
+#. translators: 1: registry name (MERSİS or ESBİS), 2: number in that registry
+#: src/BusinessDetails.php:48
+#, php-format
+msgid "%1$s no. %2$s"
+msgstr ""
+
+#. translators: %s: number of the authorisation certificate (yetki belgesi)
+#: src/BusinessDetails.php:55
+#, php-format
+msgid "Authorisation certificate no. %s"
+msgstr ""
+
+#: src/Suggestions.php:86
+msgid "Prepayment notice at checkout"
+msgstr ""
+
+#: src/Suggestions.php:87
+msgid "How the customer confirms the notice"
+msgstr ""
+
+#: src/Suggestions.php:88
+msgid "Rental agreement before booking"
+msgstr ""
+
+#: src/Suggestions.php:89
+msgid "Keep booking documents"
+msgstr ""
+
+#: src/Suggestions.php:90
+msgid "Breakdown and accident contact"
+msgstr ""
+
+#: src/Suggestions.php:91
+msgid "Cancellation deadline"
+msgstr ""
+
+#: src/Suggestions.php:108
+msgid "Filled in"
+msgstr ""
+
+#. translators: %d: number of hours
+#: src/Suggestions.php:111
+#, php-format
+msgid "%d hour at most"
+msgid_plural "%d hours at most"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Suggestions.php:121
+msgid "The customer ticks a box"
+msgstr ""
+
+#: src/Suggestions.php:122
+msgid "Shown as text"
+msgstr ""
+
+#: src/Suggestions.php:124
+#: src/Suggestions.php:136
+msgid "Off"
+msgstr ""
+
+#. translators: %d: number of years
+#: src/Suggestions.php:127
+#, php-format
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Suggestions.php:130
+msgid "Empty"
+msgstr ""
+
+#. translators: %d: number of hours
+#: src/Suggestions.php:133
+#, php-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Suggestions.php:136
+msgid "On"
+msgstr ""
+
+#: src/TrApplyRecommended.php:25
+msgid "You are not allowed to change these settings."
+msgstr ""
+
+#: src/TrHandoverRules.php:44
+msgid "Odometer reading"
+msgstr ""
+
+#: src/TrHandoverRules.php:47
+msgid "Fuel or charge level"
+msgstr ""
+
+#: src/TrHandoverRules.php:50
+msgid "A driver whose licence was seen"
+msgstr ""
+
+#: src/TrHandoverRules.php:53
+msgid "Legal business name (Settings, Booking Management)"
+msgstr ""
+
+#: src/TrHandoverRules.php:56
+msgid "Tax number (Settings, Booking Management)"
+msgstr ""
+
+#: src/TrProfile.php:38
+#: src/TrTab.php:24
+msgid "Türkiye"
+msgstr ""
+
+#: src/TrProfile.php:54
+msgid "Authorisation certificate number"
+msgstr ""
+
+#: src/TrProfile.php:55
+msgid "The number of your vehicle rental authorisation certificate (yetki belgesi). Leave empty until you have one."
+msgstr ""
+
+#: src/TrProfile.php:59
+msgid "Registry of the business"
+msgstr ""
+
+#: src/TrProfile.php:60
+msgid "Names the registry number from the Booking Management tab on documents. Companies and merchants are in MERSİS, tradespeople in ESBİS."
+msgstr ""
+
+#: src/TrProfile.php:64
+msgid "Name of the owner"
+msgstr ""
+
+#: src/TrProfile.php:65
+msgid "For a business registered in ESBİS: the first and last name of its owner."
+msgstr ""
+
+#: src/TrRecommendedBadge.php:62
+msgid "See what the Türkiye profile suggests and fill in its details"
+msgstr ""
+
+#. translators: %s: article number, for example 11/3
+#: src/TrRecommendedBadge.php:78
+#, php-format
+msgid "Article %s"
+msgstr ""
+
+#. translators: 1: article number, for example 11/3, 2: the suggested value
+#: src/TrRecommendedBadge.php:81
+#, php-format
+msgid "Article %1$s · suggested: %2$s"
+msgstr ""
+
+#: src/TrRecommendedBadge.php:98
+msgid "Suggested value"
+msgstr ""
+
+#: src/TrRecommendedBadge.php:99
+msgid "Different"
+msgstr ""
+
+#: src/TrRecommendedBadge.php:112
+msgid "The built-in template is a general starting text."
+msgstr ""
+
+#: src/TrTab.php:86
+msgid "MHM Rentiva is software. These tools give you fields, settings and documents for your obligations under the Regulation on the Rental of Motor Vehicles (Motorlu Kara Taşıtlarının Kiralanması Hakkında Yönetmelik). The obligation is your business's. MHM Rentiva does not guarantee legal compliance and does not give legal advice. Templates and sample texts are a starting point; go over them with your lawyer."
+msgstr ""
+
+#: src/TrTab.php:95
+msgid "Business details for documents"
+msgstr ""
+
+#: src/TrTab.php:96
+msgid "Printed with the business details from the Booking Management tab on new agreements, handover records and return records. Records already sealed do not change."
+msgstr ""
+
+#: src/TrTab.php:108
+msgid "Not chosen"
+msgstr ""
+
+#: src/TrTab.php:118
+msgid "Save details"
+msgstr ""
+
+#: src/TrTab.php:125
+msgid "Suggested settings"
+msgstr ""
+
+#: src/TrTab.php:126
+msgid "Your settings beside the values this profile suggests. Nothing changes until you tick a setting and apply it."
+msgstr ""
+
+#: src/TrTab.php:133
+#: src/TrTab.php:158
+msgid "Setting"
+msgstr ""
+
+#: src/TrTab.php:133
+#: src/TrTab.php:170
+msgid "Now"
+msgstr ""
+
+#: src/TrTab.php:133
+#: src/TrTab.php:171
+msgid "Suggested"
+msgstr ""
+
+#: src/TrTab.php:133
+#: src/TrTab.php:174
+msgid "Status"
+msgstr ""
+
+#: src/TrTab.php:143
+msgid "There is nothing to apply: these settings already have the suggested values."
+msgstr ""
+
+#: src/TrTab.php:145
+msgid "Apply the ticked settings"
+msgstr ""
+
+#: src/TrTab.php:185
+msgid "While the lock lasts, a booking with documents cannot be deleted or anonymised."
+msgstr ""
+
+#: src/TrTab.php:186
+msgid "You enter this on the Booking Management tab."
+msgstr ""
+
+#: src/TrTab.php:187
+msgid "How this passage applies to your cancellation terms is open to interpretation. You change the deadline on the Booking Management tab."
+msgstr ""
+
+#: src/TrTab.php:205
+msgid "No setting was ticked, so nothing changed."
+msgstr ""
+
+#. translators: %d: number of settings
+#: src/TrTab.php:208
+#, php-format
+msgid "%d setting changed to the suggested value."
+msgid_plural "%d settings changed to the suggested values."
+msgstr[0] ""
+msgstr[1] ""

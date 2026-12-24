@@ -1,0 +1,53 @@
+.mhmrentiva-tr__disclaimer {
+	max-width: 80ch;
+}
+
+.mhmrentiva-tr h2 {
+	margin-top: 2em;
+}
+
+.mhmrentiva-tr__table td {
+	vertical-align: top;
+}
+
+.mhmrentiva-tr__table td:first-child {
+	width: 55%;
+}
+
+.mhmrentiva-tr-badge__state {
+	display: inline-block;
+	padding: 1px 8px;
+	border: 1px solid currentcolor;
+	border-radius: 10px;
+	font-size: 12px;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+
+.mhmrentiva-tr-badge__state--same {
+	color: #00621f;
+	background: #edfaef;
+}
+
+.mhmrentiva-tr-badge__state--different {
+	color: #6b4d00;
+	background: #fcf9e8;
+}
+
+@media screen and (max-width: 782px) {
+	.mhmrentiva-tr__table thead {
+		display: none;
+	}
+
+	.mhmrentiva-tr__table tr,
+	.mhmrentiva-tr__table td,
+	.mhmrentiva-tr__table td:first-child {
+		display: block;
+		width: auto;
+	}
+
+	.mhmrentiva-tr__table td:not(:first-child)::before {
+		content: attr(data-label) ": ";
+		font-weight: 600;
+	}
+}

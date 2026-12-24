@@ -1,0 +1,8 @@
+vendor/
+node_modules/
+build/
+.claude/memory/
+.claude/settings.local.json
+.phpunit.result.cache
+*.zip
+.env

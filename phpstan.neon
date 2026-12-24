@@ -1,0 +1,13 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 6
+    paths:
+        - src
+        - mhm-turkiye-rental-pack.php
+        - uninstall.php
+    treatPhpDocTypesAsCertain: false
+    # MHM Rentiva's own classes: the plugin this one extends, installed beside it.
+    scanDirectories:
+        - ../mhm-rentiva/src
