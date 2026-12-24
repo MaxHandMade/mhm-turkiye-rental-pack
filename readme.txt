@@ -17,8 +17,8 @@ This free add-on gives vehicle rental businesses in Türkiye a country profile f
 
 **What it adds**
 
-*   **Business details for documents:** the number of your authorisation certificate, whether your business is registered in MERSİS or ESBİS, and the owner's name. They are printed with your business details on new rental agreements, handover records and return records.
-*   **Suggested settings:** four MHM Rentiva settings beside the values the profile suggests, with the passage of the regulation each suggestion comes from. You tick the ones you want and apply them; nothing changes on its own.
+*   **Business details for documents:** the number of your authorisation certificate, whether your business is registered in MERSİS or ESBİS, and for ESBİS the owner's name. They are printed with your business details on new rental agreements, handover records and return records.
+*   **Suggested settings:** six MHM Rentiva settings beside the values the profile suggests, with the passage of the regulation each suggestion comes from. Four of them can be ticked and applied there; the breakdown contact and the cancellation deadline you change yourself. Nothing changes on its own.
 *   **Notes on the Booking Management tab:** a line under each of these settings shows whether your value is the suggested one.
 *   **Reminders on handover and return records:** when the odometer reading, the fuel or charge level, a driver whose licence was seen, your business name or your tax number is missing, MHM Rentiva lists it before the record is issued. You can still issue the record with a written reason.
 
