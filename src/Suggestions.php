@@ -36,7 +36,7 @@ final class Suggestions {
 		'mhmrentiva_rental_agreement_enabled'            => '10/3',
 		'mhmrentiva_legal_retention_years'               => '21/1-c',
 		'mhmrentiva_business_incident_contact'           => '16/3',
-		'mhmrentiva_booking_cancellation_deadline_hours' => '11/7',
+		'mhmrentiva_booking_cancellation_deadline_hours' => '11/7-a',
 	);
 
 	private const CANCELLATION_HOURS = 24;

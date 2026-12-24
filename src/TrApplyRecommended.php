@@ -52,7 +52,14 @@ final class TrApplyRecommended {
 		foreach ( $keys as $key ) {
 			$settings[ $key ] = Suggestions::APPLICABLE[ $key ];
 		}
+
+		// MHM Rentiva's sanitizer reads a whole settings array as a form and
+		// would, for example, put a multi-line e-mail footer on one line. The
+		// values written here are constants; the rest stays as it is stored.
+		$as_stored = static fn (): array => $settings;
+		add_filter( 'sanitize_option_' . SettingsCore::OPTION_NAME, $as_stored, PHP_INT_MAX );
 		update_option( SettingsCore::OPTION_NAME, $settings );
+		remove_filter( 'sanitize_option_' . SettingsCore::OPTION_NAME, $as_stored, PHP_INT_MAX );
 
 		return $keys;
 	}

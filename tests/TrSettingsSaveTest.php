@@ -98,6 +98,43 @@ final class TrSettingsSaveTest extends WP_UnitTestCase {
 		$this->assertSame( '', $identity['tax_id'] );
 	}
 
+	public function test_an_owner_is_not_named_twice_or_outside_esbis(): void {
+		$this->choose_profile( array( 'mhmrentiva_business_legal_name' => 'Deniz Örnek' ) );
+
+		foreach ( array( '', 'mersis', 'esbis' ) as $registry ) {
+			update_option(
+				TrSettings::OPTION,
+				array(
+					'registry_kind' => $registry,
+					'owner_name'    => 'esbis' === $registry ? 'Deniz Örnek' : 'Başka Kişi',
+				)
+			);
+			$this->assertSame( 'Deniz Örnek', BusinessIdentity::for_booking( 0 )['legal_name'], $registry );
+		}
+	}
+
+	/**
+	 * A sealed document keeps these words, so they follow the site's language,
+	 * not the profile of the member of staff who issues it.
+	 */
+	public function test_the_names_are_in_the_sites_language(): void {
+		$languages = new \ReflectionProperty( \WP_Locale_Switcher::class, 'available_languages' );
+		$languages->setAccessible( true );
+		$languages->setValue( $GLOBALS['wp_locale_switcher'], array( 'en_US', 'tr_TR' ) );
+		add_filter( 'locale', static fn (): string => 'tr_TR', 1 );
+		wp_set_current_user( self::factory()->user->create( array( 'locale' => 'en_US' ) ) );
+		set_current_screen( 'dashboard' );
+		$this->assertSame( 'en_US', determine_locale() );
+		$this->choose_profile( array( 'mhmrentiva_business_tax_id' => '1234567890' ) );
+		update_option( TrSettings::OPTION, self::DETAILS );
+
+		$identity = BusinessIdentity::for_booking( 0 );
+
+		$this->assertSame( 'Vergi kimlik no: 1234567890', $identity['tax_id'] );
+		$this->assertSame( 'Yetki belgesi no: 34-000123', $identity['registry_id'] );
+		$this->assertSame( 'en_US', determine_locale(), 'The screen goes on in the reader\'s language.' );
+	}
+
 	public function test_a_vendor_note_already_on_the_details_survives(): void {
 		$this->choose_profile();
 		add_filter(

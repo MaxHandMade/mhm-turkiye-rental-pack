@@ -52,6 +52,23 @@ final class TrApplyRecommendedTest extends WP_UnitTestCase {
 		}
 	}
 
+	public function test_apply_leaves_every_other_setting_as_stored(): void {
+		$this->choose_profile( self::SITE );
+		$site = get_option( 'mhmrentiva_settings' );
+
+		// The footer has line breaks on its own tab only; MHM Rentiva's
+		// sanitizer makes it one line in any other save.
+		$site['mhmrentiva_email_footer_text']                   = "Örnek Oto\nKonak / İzmir\n+90 232 555 01 01";
+		$site['mhmrentiva_booking_cancellation_deadline_hours'] = 24;
+		update_option( 'mhmrentiva_settings', $site );
+		SettingsCore::init_settings_registration();
+
+		TrApplyRecommended::apply( array( 'mhmrentiva_legal_retention_years' ) );
+
+		$site['mhmrentiva_legal_retention_years'] = 5;
+		$this->assertSame( $site, get_option( 'mhmrentiva_settings' ) );
+	}
+
 	public function test_a_setting_that_is_not_a_suggestion_cannot_be_written(): void {
 		$this->choose_profile( self::SITE );
 		$before = get_option( 'mhmrentiva_settings' );

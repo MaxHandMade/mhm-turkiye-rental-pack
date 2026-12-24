@@ -61,6 +61,9 @@ tests_add_filter(
 		}
 		require_once $rentiva;
 		require_once dirname( __DIR__ ) . '/mhm-turkiye-rental-pack.php';
+
+		// What WordPress does for an active plugin before it loads it.
+		$GLOBALS['wp_textdomain_registry']->set_custom_path( 'mhm-turkiye-rental-pack', dirname( __DIR__ ) . '/languages' );
 	}
 );
 

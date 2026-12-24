@@ -12,7 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * MHM Rentiva prints the business as one line of values. Here each number gets
  * its name, and the certificate and the owner join the line. The bare values
- * travel in `extra.tr` of the sealed record.
+ * travel in `extra.tr` of the sealed record. The names stay in a sealed
+ * document, so they are written in the site's language, whatever language the
+ * member of staff who seals it uses.
  */
 final class BusinessDetails {
 
@@ -27,12 +29,28 @@ final class BusinessDetails {
 			return $identity;
 		}
 
+		$switched = switch_to_locale( get_locale() );
+		$identity = self::named( $identity );
+		if ( $switched ) {
+			restore_previous_locale();
+		}
+
+		return $identity;
+	}
+
+	/**
+	 * @param array<string, mixed> $identity
+	 * @return array<string, mixed>
+	 */
+	private static function named( array $identity ): array {
 		$own      = TrSettings::all();
 		$name     = self::value( $identity, 'legal_name' );
 		$tax_id   = self::value( $identity, 'tax_id' );
 		$registry = self::value( $identity, 'registry_id' );
 
-		$identity['legal_name'] = implode( ', ', array_filter( array( $name, $own['owner_name'] ), static fn ( string $part ): bool => '' !== $part ) );
+		if ( 'esbis' === $own['registry_kind'] && '' !== $own['owner_name'] && $own['owner_name'] !== $name ) {
+			$identity['legal_name'] = '' === $name ? $own['owner_name'] : $name . ', ' . $own['owner_name'];
+		}
 
 		if ( '' !== $tax_id ) {
 			/* translators: %s: tax number */

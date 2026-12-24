@@ -41,19 +41,19 @@ msgid "Article %1$s provides: «%2$s»"
 msgstr "md.%1$s şunu öngörür: «%2$s»"
 
 #. translators: %s: tax number
-#: src/BusinessDetails.php:39
+#: src/BusinessDetails.php:57
 #, php-format
 msgid "Tax ID no. %s"
 msgstr "Vergi kimlik no: %s"
 
 #. translators: 1: registry name (MERSİS or ESBİS), 2: number in that registry
-#: src/BusinessDetails.php:48
+#: src/BusinessDetails.php:66
 #, php-format
 msgid "%1$s no. %2$s"
 msgstr "%1$s no: %2$s"
 
 #. translators: %s: number of the authorisation certificate (yetki belgesi)
-#: src/BusinessDetails.php:55
+#: src/BusinessDetails.php:73
 #, php-format
 msgid "Authorisation certificate no. %s"
 msgstr "Yetki belgesi no: %s"
@@ -184,31 +184,31 @@ msgstr "İşletme sahibinin adı soyadı"
 msgid "For a business registered in ESBİS: the first and last name of its owner."
 msgstr "ESBİS'e kayıtlı işletmeler için: işletme sahibinin adı ve soyadı."
 
-#: src/TrRecommendedBadge.php:62
+#: src/TrRecommendedBadge.php:63
 msgid "See what the Türkiye profile suggests and fill in its details"
 msgstr "Türkiye profilinin önerilerini görün ve bilgilerini doldurun"
 
 #. translators: %s: article number, for example 11/3
-#: src/TrRecommendedBadge.php:78
+#: src/TrRecommendedBadge.php:79
 #, php-format
 msgid "Article %s"
 msgstr "md.%s"
 
 #. translators: 1: article number, for example 11/3, 2: the suggested value
-#: src/TrRecommendedBadge.php:81
+#: src/TrRecommendedBadge.php:82
 #, php-format
 msgid "Article %1$s · suggested: %2$s"
 msgstr "md.%1$s · önerilen: %2$s"
 
-#: src/TrRecommendedBadge.php:98
+#: src/TrRecommendedBadge.php:99
 msgid "Suggested value"
 msgstr "Önerilen değerde"
 
-#: src/TrRecommendedBadge.php:99
+#: src/TrRecommendedBadge.php:100
 msgid "Different"
 msgstr "Farklı"
 
-#: src/TrRecommendedBadge.php:112
+#: src/TrRecommendedBadge.php:114
 msgid "The built-in template is a general starting text."
 msgstr "Yerleşik şablon genel bir başlangıç metnidir."
 
