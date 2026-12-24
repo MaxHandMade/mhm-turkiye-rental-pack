@@ -82,6 +82,11 @@ final class TrRecommendedBadge {
 			$source = sprintf( __( 'Article %1$s · suggested: %2$s', 'mhm-turkiye-rental-pack' ), $article, Suggestions::suggested_label( $key ) );
 		}
 
+		if ( 'mhmrentiva_booking_cancellation_deadline_hours' === $key ) {
+			// The passage is about prepaid bookings and has its own conditions.
+			$source .= ' · ' . __( 'open to interpretation', 'mhm-turkiye-rental-pack' );
+		}
+
 		printf(
 			'<p class="description mhmrentiva-tr-badge"><span class="mhmrentiva-tr-badge__state mhmrentiva-tr-badge__state--%1$s">%2$s</span> <span title="%3$s">%4$s</span></p>',
 			$same ? 'same' : 'different',

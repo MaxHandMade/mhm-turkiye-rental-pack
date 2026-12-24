@@ -41,19 +41,19 @@ msgid "Article %1$s provides: «%2$s»"
 msgstr "md.%1$s şunu öngörür: «%2$s»"
 
 #. translators: %s: tax number
-#: src/BusinessDetails.php:57
+#: src/BusinessDetails.php:60
 #, php-format
 msgid "Tax ID no. %s"
 msgstr "Vergi kimlik no: %s"
 
 #. translators: 1: registry name (MERSİS or ESBİS), 2: number in that registry
-#: src/BusinessDetails.php:66
+#: src/BusinessDetails.php:69
 #, php-format
 msgid "%1$s no. %2$s"
 msgstr "%1$s no: %2$s"
 
 #. translators: %s: number of the authorisation certificate (yetki belgesi)
-#: src/BusinessDetails.php:73
+#: src/BusinessDetails.php:76
 #, php-format
 msgid "Authorisation certificate no. %s"
 msgstr "Yetki belgesi no: %s"
@@ -200,15 +200,19 @@ msgstr "md.%s"
 msgid "Article %1$s · suggested: %2$s"
 msgstr "md.%1$s · önerilen: %2$s"
 
-#: src/TrRecommendedBadge.php:99
+#: src/TrRecommendedBadge.php:87
+msgid "open to interpretation"
+msgstr "yoruma açık"
+
+#: src/TrRecommendedBadge.php:104
 msgid "Suggested value"
 msgstr "Önerilen değerde"
 
-#: src/TrRecommendedBadge.php:100
+#: src/TrRecommendedBadge.php:105
 msgid "Different"
 msgstr "Farklı"
 
-#: src/TrRecommendedBadge.php:114
+#: src/TrRecommendedBadge.php:119
 msgid "The built-in template is a general starting text."
 msgstr "Yerleşik şablon genel bir başlangıç metnidir."
 

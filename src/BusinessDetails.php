@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * its name, and the certificate and the owner join the line. The bare values
  * travel in `extra.tr` of the sealed record. The names stay in a sealed
  * document, so they are written in the site's language, whatever language the
- * member of staff who seals it uses.
+ * member of staff who seals it or the visitor who books uses.
  */
 final class BusinessDetails {
 
@@ -29,7 +29,7 @@ final class BusinessDetails {
 			return $identity;
 		}
 
-		$switched = switch_to_locale( get_locale() );
+		$switched = switch_to_locale( self::site_locale() );
 		$identity = self::named( $identity );
 		if ( $switched ) {
 			restore_previous_locale();
@@ -43,12 +43,15 @@ final class BusinessDetails {
 	 * @return array<string, mixed>
 	 */
 	private static function named( array $identity ): array {
-		$own      = TrSettings::all();
+		$own = TrSettings::all();
+		if ( 'esbis' !== $own['registry_kind'] ) {
+			$own['owner_name'] = '';
+		}
 		$name     = self::value( $identity, 'legal_name' );
 		$tax_id   = self::value( $identity, 'tax_id' );
 		$registry = self::value( $identity, 'registry_id' );
 
-		if ( 'esbis' === $own['registry_kind'] && '' !== $own['owner_name'] && $own['owner_name'] !== $name ) {
+		if ( '' !== $own['owner_name'] && $own['owner_name'] !== $name ) {
 			$identity['legal_name'] = '' === $name ? $own['owner_name'] : $name . ', ' . $own['owner_name'];
 		}
 
@@ -82,6 +85,20 @@ final class BusinessDetails {
 		);
 
 		return $identity;
+	}
+
+	/**
+	 * The language in Settings > General. Not get_locale(): a multilingual
+	 * plugin turns that into the visitor's language, and inside another
+	 * switch_to_locale() it is the language of that switch.
+	 */
+	private static function site_locale(): string {
+		$locale = get_option( 'WPLANG' );
+		if ( ! is_string( $locale ) ) {
+			return get_locale();
+		}
+
+		return '' === $locale ? 'en_US' : $locale;
 	}
 
 	/**
