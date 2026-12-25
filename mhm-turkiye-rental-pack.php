@@ -2,7 +2,7 @@
 /*
  * Plugin Name:       MHM Türkiye Rental Pack
  * Description:       Adds a Türkiye profile to MHM Rentiva: business details for rental documents, suggested settings with the article each one comes from, and reminders for missing details on handover and return records.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 7.0
  * Requires PHP:      8.2
  * Requires Plugins:  mhm-rentiva
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MHMRENTIVA_TR_VERSION', '1.0.0' );
+define( 'MHMRENTIVA_TR_VERSION', '1.0.1' );
 define( 'MHMRENTIVA_TR_FILE', __FILE__ );
 
 /**

@@ -55,10 +55,11 @@ final class TrTab extends AbstractTabRenderer {
 		);
 	}
 
-	public static function enqueue(): void {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Which screen is open; nothing is written.
-		$page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
-		if ( self::SETTINGS_PAGE === $page ) {
+	/**
+	 * @param string $hook_suffix The screen WordPress names, '<parent>_page_<slug>'.
+	 */
+	public static function enqueue( string $hook_suffix ): void {
+		if ( str_ends_with( $hook_suffix, '_page_' . self::SETTINGS_PAGE ) ) {
 			wp_enqueue_style( 'mhmrentiva-tr-admin', plugins_url( 'assets/admin.css', MHMRENTIVA_TR_FILE ), array(), MHMRENTIVA_TR_VERSION );
 		}
 	}
@@ -190,11 +191,9 @@ final class TrTab extends AbstractTabRenderer {
 	}
 
 	private function render_applied_notice(): void {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- A number for a message; nothing is written.
-		if ( ! isset( $_GET['mhmrentiva_tr_applied'] ) || ! is_scalar( $_GET['mhmrentiva_tr_applied'] ) ) {
+		if ( ! isset( $_GET['_wpnonce'], $_GET['mhmrentiva_tr_applied'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), TrApplyRecommended::APPLIED ) ) {
 			return;
 		}
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- As above.
 		$count = absint( wp_unslash( $_GET['mhmrentiva_tr_applied'] ) );
 
 		printf(
