@@ -49,6 +49,14 @@ The Türkiye tab, the notes and the reminders go away. Your MHM Rentiva settings
 
 They are the words of the regulation. A translation would be an interpretation of it.
 
+== Screenshots ==
+
+1. The Türkiye tab: the number of your authorisation certificate and the registry your business is in, printed on new rental documents.
+2. Suggested settings: your value, the suggested value and the passage of the regulation each suggestion comes from. Nothing changes until you tick a setting and apply it.
+3. The Booking Management tab: where you choose the country profile. A line under a setting shows whether your value is the suggested one.
+4. Issuing a handover record: details that are still empty are listed first. You can fill them in or give a written reason.
+5. An issued handover record, with the authorisation certificate and MERSİS numbers among the business details.
+
 == Changelog ==
 
 = 1.0.1 =
