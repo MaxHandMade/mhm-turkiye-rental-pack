@@ -80,5 +80,6 @@ final class TrProfile implements CountryProfile {
 		add_filter( 'mhmrentiva_settings_tabs_order', array( TrTab::class, 'order' ) );
 		add_action( 'admin_post_' . TrApplyRecommended::ACTION, array( TrApplyRecommended::class, 'handle' ) );
 		add_action( 'admin_enqueue_scripts', array( TrTab::class, 'enqueue' ) );
+		add_filter( 'removable_query_args', array( TrTab::class, 'removable_args' ) );
 	}
 }

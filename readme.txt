@@ -52,7 +52,7 @@ They are the words of the regulation. A translation would be an interpretation o
 == Changelog ==
 
 = 1.0.1 =
-* The message shown after applying suggested settings now appears only when the settings were really applied.
+* Fixed: a link could show the message that suggested settings were applied. No setting was changed by it.
 
 = 1.0.0 =
 * First release.

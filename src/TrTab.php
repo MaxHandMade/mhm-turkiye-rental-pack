@@ -65,6 +65,19 @@ final class TrTab extends AbstractTabRenderer {
 	}
 
 	/**
+	 * Lets WordPress take the count out of the address bar, so that reloading
+	 * the page does not repeat the message.
+	 *
+	 * @param string[] $args
+	 * @return string[]
+	 */
+	public static function removable_args( array $args ): array {
+		$args[] = TrApplyRecommended::APPLIED;
+
+		return $args;
+	}
+
+	/**
 	 * Two forms of its own, so not wrapped in MHM Rentiva's.
 	 */
 	public function should_wrap_with_form(): bool {
@@ -192,6 +205,10 @@ final class TrTab extends AbstractTabRenderer {
 
 	private function render_applied_notice(): void {
 		if ( ! isset( $_GET['_wpnonce'], $_GET['mhmrentiva_tr_applied'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), TrApplyRecommended::APPLIED ) ) {
+			return;
+		}
+		// "Save details" comes back to the address it was sent from.
+		if ( isset( $_GET['settings-updated'] ) ) {
 			return;
 		}
 		$count = absint( wp_unslash( $_GET['mhmrentiva_tr_applied'] ) );
