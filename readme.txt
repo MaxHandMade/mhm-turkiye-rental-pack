@@ -5,7 +5,7 @@ Requires at least: 7.0
 Tested up to:      7.2
 Requires PHP:      8.2
 Requires Plugins:  mhm-rentiva
-Stable tag:        1.0.0
+Stable tag:        1.0.1
 License:           GPLv2 or later
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -50,6 +50,9 @@ The Türkiye tab, the notes and the reminders go away. Your MHM Rentiva settings
 They are the words of the regulation. A translation would be an interpretation of it.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fixed: a link could show the message that suggested settings were applied. No setting was changed by it.
 
 = 1.0.0 =
 * First release.

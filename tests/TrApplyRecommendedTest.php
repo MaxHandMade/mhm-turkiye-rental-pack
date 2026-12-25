@@ -139,6 +139,41 @@ final class TrApplyRecommendedTest extends WP_UnitTestCase {
 		$this->assertSame( 5, (int) SettingsCore::get( 'mhmrentiva_legal_retention_years' ) );
 		$this->assertStringContainsString( 'tab=turkiye', $location );
 		$this->assertStringContainsString( 'mhmrentiva_tr_applied=1', $location );
+
+		wp_parse_str( (string) wp_parse_url( $location, PHP_URL_QUERY ), $query );
+		$message = '1 setting changed to the suggested value.';
+		$this->assertStringContainsString( $message, $this->tab_with( $query ) );
+		$this->assertStringNotContainsString( $message, $this->tab_with( array_diff_key( $query, array( '_wpnonce' => '' ) ) ) );
+		$this->assertStringNotContainsString( $message, $this->tab_with( array( '_wpnonce' => 'bad' ) + $query ) );
+
+		// "Save details" returns to the address it was sent from.
+		$this->assertStringNotContainsString( $message, $this->tab_with( $query + array( 'settings-updated' => 'true' ) ) );
+		$this->assertContains( TrApplyRecommended::APPLIED, wp_removable_query_args() );
+	}
+
+	public function test_the_stylesheet_loads_on_the_settings_screen_only(): void {
+		wp_dequeue_style( 'mhmrentiva-tr-admin' );
+		TrTab::enqueue( 'index.php' );
+		TrTab::enqueue( 'mhm-rentiva_page_mhm-rentiva-settings-other' );
+		$this->assertFalse( wp_style_is( 'mhmrentiva-tr-admin' ) );
+
+		foreach ( array( 'mhm-rentiva_page_mhm-rentiva-settings', 'kiralama_page_mhm-rentiva-settings' ) as $screen ) {
+			TrTab::enqueue( $screen );
+			$this->assertTrue( wp_style_is( 'mhmrentiva-tr-admin' ), $screen );
+			wp_dequeue_style( 'mhmrentiva-tr-admin' );
+		}
+	}
+
+	/**
+	 * @param array<string, mixed> $query
+	 */
+	private function tab_with( array $query ): string {
+		$before = $_GET;
+		$_GET   = $query;
+		$html   = $this->tab();
+		$_GET   = $before;
+
+		return $html;
 	}
 
 	private function tab(): string {

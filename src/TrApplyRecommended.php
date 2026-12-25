@@ -18,6 +18,11 @@ final class TrApplyRecommended {
 	public const ACTION = 'mhmrentiva_tr_apply';
 
 	/**
+	 * Nonce action of the address that reports how many settings changed.
+	 */
+	public const APPLIED = 'mhmrentiva_tr_applied';
+
+	/**
 	 * Handles the form of the Türkiye tab (admin-post.php).
 	 */
 	public static function handle(): void {
@@ -29,7 +34,15 @@ final class TrApplyRecommended {
 		$keys    = isset( $_POST['keys'] ) && is_array( $_POST['keys'] ) ? array_map( 'sanitize_key', wp_unslash( $_POST['keys'] ) ) : array();
 		$applied = self::apply( $keys );
 
-		wp_safe_redirect( add_query_arg( 'mhmrentiva_tr_applied', count( $applied ), TrTab::url() ) );
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'mhmrentiva_tr_applied' => count( $applied ),
+					'_wpnonce'              => wp_create_nonce( self::APPLIED ),
+				),
+				TrTab::url()
+			)
+		);
 		exit;
 	}
 

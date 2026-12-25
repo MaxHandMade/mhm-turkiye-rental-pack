@@ -55,12 +55,26 @@ final class TrTab extends AbstractTabRenderer {
 		);
 	}
 
-	public static function enqueue(): void {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Which screen is open; nothing is written.
-		$page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
-		if ( self::SETTINGS_PAGE === $page ) {
+	/**
+	 * @param string $hook_suffix The screen WordPress names, '<parent>_page_<slug>'.
+	 */
+	public static function enqueue( string $hook_suffix ): void {
+		if ( str_ends_with( $hook_suffix, '_page_' . self::SETTINGS_PAGE ) ) {
 			wp_enqueue_style( 'mhmrentiva-tr-admin', plugins_url( 'assets/admin.css', MHMRENTIVA_TR_FILE ), array(), MHMRENTIVA_TR_VERSION );
 		}
+	}
+
+	/**
+	 * Lets WordPress take the count out of the address bar, so that reloading
+	 * the page does not repeat the message.
+	 *
+	 * @param string[] $args
+	 * @return string[]
+	 */
+	public static function removable_args( array $args ): array {
+		$args[] = TrApplyRecommended::APPLIED;
+
+		return $args;
 	}
 
 	/**
@@ -190,11 +204,13 @@ final class TrTab extends AbstractTabRenderer {
 	}
 
 	private function render_applied_notice(): void {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- A number for a message; nothing is written.
-		if ( ! isset( $_GET['mhmrentiva_tr_applied'] ) || ! is_scalar( $_GET['mhmrentiva_tr_applied'] ) ) {
+		if ( ! isset( $_GET['_wpnonce'], $_GET['mhmrentiva_tr_applied'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), TrApplyRecommended::APPLIED ) ) {
 			return;
 		}
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- As above.
+		// "Save details" comes back to the address it was sent from.
+		if ( isset( $_GET['settings-updated'] ) ) {
+			return;
+		}
 		$count = absint( wp_unslash( $_GET['mhmrentiva_tr_applied'] ) );
 
 		printf(
